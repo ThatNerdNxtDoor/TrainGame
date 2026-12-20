@@ -12,34 +12,29 @@ agent_max_slope = 45.5
 
 [node name="EnemyPrototype" parent="." unique_id=722079134 instance=ExtResource("2_jwyim")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.061556, 2.0843005, 1.815321)
-nav_behavior = 2
 can_jump = false
 anchor_point = Vector3(-13.062, 1, 1.815)
 wander_range = 5.0
 
 [node name="EnemyPrototype2" parent="." unique_id=1908672137 instance=ExtResource("2_jwyim")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.120071, 1, 4.0906944)
-nav_behavior = 2
 can_jump = false
 wander_range = 5.0
 
 [node name="EnemyPrototype3" parent="." unique_id=495404924 instance=ExtResource("2_jwyim")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.050596, 2.1261163, -13.146271)
-nav_behavior = 2
 can_jump = false
 anchor_point = Vector3(-6.050596, 1.1587877, -13.146271)
 wander_range = 5.0
 
 [node name="EnemyPrototype4" parent="." unique_id=208437841 instance=ExtResource("2_jwyim")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.77976084, 1.1053202, -5.4148655)
-nav_behavior = 2
 can_jump = false
 anchor_point = Vector3(0.77976084, 1.1053202, -5.4148655)
 wander_range = 5.0
 
 [node name="EnemyPrototype5" parent="." unique_id=1731795367 instance=ExtResource("2_jwyim")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.712833, 1.1053202, -10.681619)
-nav_behavior = 2
 can_jump = false
 anchor_point = Vector3(6.712833, 1.1053202, -10.681619)
 wander_range = 5.0

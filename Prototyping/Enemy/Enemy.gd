@@ -128,10 +128,14 @@ var jump_factor : float = 1
 #---------------------------------------------------------------------------------------------------
 @export_group("Pursuit")
 
-## A [CollisionObject3D] that respresents the "aggro range" of the Actor. When a valid target enters
+## An [Area3D] that respresents the "aggro range" of the Actor. When a valid target enters
 ## the [param aggro_area], the Actor will begin to pursue it. If the Actor is not meant to pursue
 ## anything, then this value can be left null.
-@export var aggro_area : CollisionObject3D
+@export var aggro_area : Area3D
+
+## An [Area3D] that denotes the area in which the actor will automatically aggro onto a valid target,
+## regardless of orientation. 
+@export var proximity_aggro_area : Area3D
 
 ## When a valid target falls into the aggro range of the Actor, it will tag that entity and use its
 ## location to pursue it. The variable also determines if the actor is in pursuit mode or not, as
@@ -141,14 +145,17 @@ var pursuit_entity : Node3D
 ## The angle that the aggro check looks within to determine the viability of
 @export_range(0, 180) var aggro_angle : float = 70.0
 
-## The distance the Actor will stay in from the target position. If the target comes closer than the
-## engage distance, the Actor will back away to the intended distance. If
+## The distance the Actor will stay in from the target position. If the target comes closer or
+## moves father than the engage distance, the Actor will move to the intended distance
 @export var engage_distance : float = 4.0
 
 ## The max distance the Actor can be from the [oaram pursuit_entity]. If the pursuit entity leaves
 ## this range, the Actor returns to normal behavior.
 @export var pursuit_distance : float = 10.0
 
+## The last known position of the target before the Actor lost aggro. The Actor will attempt to reach
+## that psotion before fully returning to normal behavior.
+var last_target_pos : Vector3 = Vector3.ZERO
 #---------------------------------------------------------------------------------------------------
 #---------------------------------------------------------------------------------------------------
 # Main Functions
@@ -173,6 +180,12 @@ func pursue(target : Node3D):
 	pursuit_entity = target
 	nav_timer.paused = true
 
+## Ends the pursuit of the target, returning to normal behavior.
+func end_pursue():
+	pursuit_entity = null
+	nav_timer.paused = false
+	set_target_position(base_movement_goal)
+
 ## Performs universal setup for enemy components and signals.
 func enemy_actor_setup():
 	# Connect the navigation agent to its needed functions.
@@ -189,6 +202,8 @@ func enemy_actor_setup():
 	# Connect the aggro area (if it exists).
 	if aggro_area != null:
 		aggro_area.body_entered.connect(_aggro_entered)
+	if proximity_aggro_area != null:
+		proximity_aggro_area.body_entered.connect(_aggro_entered)
 	
 	# Wait for the physics frame in the scene to be initialized.
 	await get_tree().physics_frame
@@ -227,12 +242,10 @@ func _physics_process(delta):
 ## Calculates the target position based on the Actor's behavioral subset.
 func behavior_calculation():
 	#If the actor is pursuing a pursuit_enity, attempt to resolve that first
-	if pursuit_entity != null:
+	if pursuit_entity != null && last_target_pos == Vector3.ZERO:
 		# If pursuit_entity is out of pursuit_range, the Actor will end its pursuit.
 		if global_position.distance_to(pursuit_entity.global_position) > pursuit_distance:
-			pursuit_entity = null
-			nav_timer.paused = false
-			set_target_position(base_movement_goal)
+			last_target_pos = pursuit_entity.global_position
 		# If pursuit_entity is not within the engage_distance, it will attempt to move closer or 
 		# farther away.
 		elif engage_distance > global_position.distance_to(pursuit_entity.global_position):
@@ -269,9 +282,15 @@ func movement_calculation(delta):
 		# normalized x and z vector.
 		var next_path_pos_flattened : Vector3 = Vector3(next_path_position.x, current_actor_position.y, next_path_position.z)
 		
-		#The Actor is made to face the direction it will move in. If it is at its destination, it
-		# will not look because it connot look into its own position.
-		if (self.position == next_path_position):
+		#The Actor is made to face the direction of who it is pursuing, if that is nobody, it will
+		# face the direction it will move in. If it is at its destination, it  will not look because
+		# it connot look into its own position.
+		if (pursuit_entity != null):
+			if (last_target_pos != Vector3.ZERO):
+				self.look_at(Vector3(last_target_pos.x, current_actor_position.y, last_target_pos.z))
+			else:
+				self.look_at(Vector3(pursuit_entity.position.x, current_actor_position.y, pursuit_entity.position.z))
+		elif (self.global_position != next_path_pos_flattened):
 			self.look_at(next_path_pos_flattened)
 		if vel_clamp:
 			velocity.x = current_actor_position.direction_to(next_path_pos_flattened).x * (movement_speed)
@@ -302,11 +321,14 @@ func death():
 #Signal Functions
 
 ##Triggers when the Actor reaches its target destination.
-func _on_navigation_agent_3d_target_reached():
+func _on_navigation_agent_3d_target_reached(destination):
 	print("destination")
 	#If the Actor is patrolling and is not pursuing anything, then it should be stationary.
 	if pursuit_entity == null:
 		nav_timer.start()
+	elif destination.position == last_target_pos:
+		last_target_pos = Vector3.ZERO
+		end_pursue()
 
 ##Triggers when the Actor reaches a navigation link (ie jumping up to a platform or across a pit.
 func _on_navigation_link_reaced(details : Dictionary):
@@ -344,5 +366,5 @@ func _aggro_entered(body : Node3D):
 		var collision = space.intersect_ray(query)
 		#If there is a collision, check if it is a valid target
 		if collision:
-			if collision.collider.name == "Player": #TODO: Make the check look for the colliders collision layer instead of name
-				pursue(body)
+			#if collision.collider.name == "Player": #TODO: Make the check look for the colliders collision layer instead of name
+			pursue(body)

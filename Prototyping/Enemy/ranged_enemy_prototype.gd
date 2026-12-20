@@ -8,7 +8,7 @@ class_name RangedEnemy
 ## The [Timer] Node the actor uses to decide when to shoot its projectile.
 @export var proj_timer : Timer
 
-func enemy_actor_setup():
+func enemy_actor_setup(): # Override
 	# Connect the navigation agent to its needed functions.
 	nav_agent.target_reached.connect(_on_navigation_agent_3d_target_reached)
 	nav_agent.link_reached.connect(_on_navigation_link_reaced)
@@ -23,6 +23,8 @@ func enemy_actor_setup():
 	# Connect the aggro area (if it exists).
 	if aggro_area != null:
 		aggro_area.body_entered.connect(_aggro_entered)
+	if proximity_aggro_area != null:
+		proximity_aggro_area.body_entered.connect(_aggro_entered)
 	
 	# Connect shot timer to the function that fires the projectile.
 	proj_timer.timeout.connect(_shoot_projectile)
@@ -32,15 +34,11 @@ func enemy_actor_setup():
 	# Wait for the physics frame in the scene to be initialized.
 	await get_tree().physics_frame
 
-## Activates the pursuit mode for the Actor. The Actor will continue to move towards the 
-## [param pursuit_entity]'s position until the target is at the specified [param engage_distance].
-## To function, it is best to have a [CollisionShape3D] to call the function when a valid target enters
-## it. /n The Ranged Enemy also starts its [param proj_timer] when pursuing an enemy.
-func pursue(target : Node3D):
+func pursue(target : Node3D): #Override
 	# TODO: Change pursuing to have an aggro variable to decide what the enemy should be fighting when
 	#	when against multiple opponents.
 	# TODO: Move firing to a separate function to make movement and firing more modular.
-	# TODO: Add a function for when losing aggro (resetting shot timer, etc)
+	
 	# If it is not already pursuing something else, then it will save where it was originally going
 	# so that it can return there when the pursuit is over.
 	if pursuit_entity == null:
@@ -49,6 +47,12 @@ func pursue(target : Node3D):
 	
 	pursuit_entity = target
 	nav_timer.paused = true
+
+func end_pursue(): #Override
+	pursuit_entity = null
+	nav_timer.paused = false
+	proj_timer.paused = true
+	set_target_position(base_movement_goal)
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
@@ -73,11 +77,13 @@ func _physics_process(delta):
 func _shoot_projectile():
 	# If the enemy currently isn't in combat, do not bother shooting.
 	if pursuit_entity:
+		print(pursuit_entity)
+		print(pursuit_entity.global_position)
 		# Create projectile, aim it towards the currently aggro'd thing, and launch it with an impulse
 		var new_proj = projectile.instantiate()
+		new_proj.position = self.global_position + Vector3(0, .05, 0)
 		get_tree().root.get_children()[0].add_child(new_proj)
-		new_proj.apply_central_impulse(
-			self.global_position.direction_to(pursuit_entity.global_position) * 
+		new_proj.apply_central_impulse(self.global_position.direction_to(pursuit_entity.global_position) * 
 				(new_proj.base_force * randf_range(new_proj.random_force_floor, new_proj.random_force_ceiling)))
 		# Restart the timer.
 		proj_timer.start()

@@ -1,9 +1,12 @@
 extends RigidBody3D
 class_name EnemyProjectile
 
-@export var collision_box : CollisionShape3D
+@export var collision_box : Area3D
 
 @export var projectile_mesh : MeshInstance3D
+
+@export var lifetime_timer : Timer
+
 ##The damage of the projectile.
 @export var damage : int = 10
 
@@ -23,18 +26,24 @@ class_name EnemyProjectile
 
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	
+	collision_box.body_entered.connect(projectile_collision)
+	lifetime_timer.timeout.connect(end_lifetime)
 	pass # Replace with function body.
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta):
-	
+func _physics_process(delta):
+	look_at(self.transform.origin + linear_velocity.normalized(), Vector3.UP)
 	pass
 
 func connect_signals():
-	collision_box.body_entered.connect(projectile_collision)
+	
 	pass
 
-func projectile_collision():
+func projectile_collision(body : Node):
+	if body.has_method("damage"): #If the target can be damaged by the enemy, it will deal that damage.
+		body.damage(damage)
+	print("Projectile Hit")
 	self.queue_free()
-	pass
+
+func end_lifetime():
+	self.queue_free()

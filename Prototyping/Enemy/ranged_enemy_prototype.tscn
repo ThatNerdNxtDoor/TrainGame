@@ -3,16 +3,24 @@
 [ext_resource type="Script" uid="uid://dcl6d307a3ilq" path="res://Prototyping/Enemy/ranged_enemy_prototype.gd" id="1_vc2s5"]
 [ext_resource type="PackedScene" uid="uid://bquww5acljpd7" path="res://Prototyping/Enemy/enemy_projectile_prototype.tscn" id="2_10opw"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jebim"]
+albedo_color = Color(1.0633794, 0.3816055, 1.0633794, 1)
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_vc2s5"]
+material = SubResource("StandardMaterial3D_jebim")
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_10opw"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_jebim"]
-radius = 5.0
+radius = 7.9721127
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_10opw"]
+radius = 1.2786629
 
 [node name="ranged_enemy_prototype" type="CharacterBody3D" unique_id=471802683 node_paths=PackedStringArray("proj_timer", "nav_agent", "nav_timer", "aggro_area")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-collision_layer = 17
+collision_layer = 4
+collision_mask = 5
 safe_margin = 0.01
 script = ExtResource("1_vc2s5")
 projectile = ExtResource("2_10opw")
@@ -21,6 +29,7 @@ nav_behavior = 2
 nav_agent = NodePath("NavigationAgent3D")
 nav_timer = NodePath("NavigationTimer")
 aggro_area = NodePath("Area3D")
+engage_distance = 10.0
 pursuit_distance = 20.0
 metadata/_custom_type_script = "uid://c30ga2nn30ta8"
 
@@ -41,6 +50,15 @@ avoidance_enabled = true
 neighbor_distance = 10.0
 
 [node name="Area3D" type="Area3D" parent="." unique_id=312363033]
+collision_layer = 0
+collision_mask = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=654456018]
 shape = SubResource("SphereShape3D_jebim")
+
+[node name="ProximityArea" type="Area3D" parent="." unique_id=835940117]
+collision_layer = 0
+collision_mask = 32
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ProximityArea" unique_id=829588695]
+shape = SubResource("SphereShape3D_10opw")

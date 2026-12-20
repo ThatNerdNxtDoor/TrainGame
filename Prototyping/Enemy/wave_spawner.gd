@@ -22,7 +22,7 @@ func _process(delta):
 
 ##To be called by an external signal to spawn enemies in accordance to its assigned [param spawn_pool].
 func _spawn_wave():
-	##TODO: Maybe provide an initial behavior to the enemies so that they will spread out.
+	#TODO: Maybe provide an initial behavior to the enemies so that they will spread out.
 	var spawn_points = get_tree().get_nodes_in_group(spawner_group)
 	#Divy out enemies across the spawn locations
 	for point in spawn_points:
@@ -44,9 +44,9 @@ func _spawn_wave():
 					spawn_check.shape.radius = 1
 					#Set the collision mask to only read for enemy entities.
 					spawn_check.set_collision_mask_value(1, false)
-					spawn_check.set_collision_mask_value(5, true)
+					spawn_check.set_collision_mask_value(3, true)
 					point.add_child(spawn_check)
-					for i in range(group_size - 1):
+					for i in range(group_size):
 						var spawned_enemy = profile.scene.instantiate()
 						#Repeatedly check for a postition in the nav map that is open.
 						while(true):
@@ -60,6 +60,7 @@ func _spawn_wave():
 						get_tree().root.add_child(spawned_enemy)
 					spawn_check.queue_free()
 					temp_budget -= profile.cost
+					print("Spawned " + profile.name + " New Budget: " + str(temp_budget))
 
 ##Uses the spawn point to run a shapecast check to see if there are any players nearby or if there are
 ## too many enemies nearby.

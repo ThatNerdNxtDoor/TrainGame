@@ -7,17 +7,22 @@
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_g4v7s"]
-radius = 5.0
+radius = 8.066485
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_6a1qv"]
+radius = 1.2786629
 
 [node name="EnemyPrototype" type="CharacterBody3D" unique_id=722079134 node_paths=PackedStringArray("nav_agent", "nav_timer", "aggro_area")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-collision_layer = 17
+collision_layer = 4
+collision_mask = 5
 safe_margin = 0.01
 script = ExtResource("1_mex8l")
 nav_behavior = 2
 nav_agent = NodePath("NavigationAgent3D")
 nav_timer = NodePath("Timer")
 aggro_area = NodePath("Area3D")
+engage_distance = 0.5
 
 [node name="Timer" type="Timer" parent="." unique_id=480754252]
 one_shot = true
@@ -34,6 +39,15 @@ avoidance_enabled = true
 neighbor_distance = 10.0
 
 [node name="Area3D" type="Area3D" parent="." unique_id=304547980]
+collision_layer = 0
+collision_mask = 32
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=7204859]
 shape = SubResource("SphereShape3D_g4v7s")
+
+[node name="ProximityArea" type="Area3D" parent="." unique_id=1941146493]
+collision_layer = 0
+collision_mask = 32
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ProximityArea" unique_id=1640456078]
+shape = SubResource("SphereShape3D_6a1qv")

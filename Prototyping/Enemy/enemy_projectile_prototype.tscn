@@ -2,24 +2,35 @@
 
 [ext_resource type="Script" uid="uid://bpeyg5vbuwkyv" path="res://Prototyping/Enemy/enemy_projectile_prototype.gd" id="1_oltts"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_oltts"]
+size = Vector3(0.33, 0.7, 0.33)
+
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_g4v7s"]
 radius = 0.125
 height = 0.6508789
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g4v7s"]
-radius = 0.125
-height = 0.6508789
-
-[node name="enemy_projectile_prototype" type="RigidBody3D" unique_id=1831185919 node_paths=PackedStringArray("collision_box", "projectile_mesh")]
+[node name="enemy_projectile_prototype" type="RigidBody3D" unique_id=1831185919 node_paths=PackedStringArray("collision_box", "projectile_mesh", "lifetime_timer")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+collision_layer = 0
+collision_mask = 0
 mass = 0.1
 script = ExtResource("1_oltts")
-collision_box = NodePath("CollisionShape3D")
+collision_box = NodePath("Area3D")
 projectile_mesh = NodePath("MeshInstance3D")
+lifetime_timer = NodePath("Timer")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1671134448]
+collision_layer = 0
+collision_mask = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1316155561]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_oltts")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=911331791]
 transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("CapsuleMesh_g4v7s")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1316155561]
-transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
-shape = SubResource("CapsuleShape3D_g4v7s")
+[node name="Timer" type="Timer" parent="." unique_id=24894531]
+wait_time = 2.0
+autostart = true
