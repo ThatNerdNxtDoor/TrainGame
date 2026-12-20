@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bvtqrj5521ttt"]
+
+[ext_resource type="Script" uid="uid://ce03c3tokaapj" path="res://Scripts/Objects/BasicBullet.gd" id="1_2rm6r"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_jjvhh"]
+friction = 0.5
+bounce = 0.25
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_yf5fn"]
+radius = 0.25
+
+[sub_resource type="SphereMesh" id="SphereMesh_g4v7s"]
+radius = 0.25
+height = 0.5
+radial_segments = 32
+
+[node name="TestBullet" type="RigidBody3D" unique_id=432739702]
+physics_material_override = SubResource("PhysicsMaterial_jjvhh")
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 3
+script = ExtResource("1_2rm6r")
+damage = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=521498087]
+shape = SubResource("SphereShape3D_yf5fn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=391483633]
+mesh = SubResource("SphereMesh_g4v7s")

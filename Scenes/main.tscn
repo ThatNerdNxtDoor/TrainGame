@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://bqkfqdpe37y3c"]
 
-[ext_resource type="PackedScene" uid="uid://cug0ih5ou71if" path="res://Scenes/player.tscn" id="1_jjgbg"]
-[ext_resource type="PackedScene" uid="uid://b8l10ycijasy1" path="res://Scenes/scrap.tscn" id="2_bo1nx"]
+[ext_resource type="PackedScene" uid="uid://cug0ih5ou71if" path="res://Scenes/Player/player.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://b8l10ycijasy1" path="res://Scenes/Objects/Items/scrap.tscn" id="2_bo1nx"]
 [ext_resource type="Resource" uid="uid://bcc5rki10ws76" path="res://Resources/Items/Scrap.tres" id="3_jjvhh"]
 [ext_resource type="Resource" uid="uid://ce2shn10bxm6" path="res://Resources/Items/Metal.tres" id="4_kry3j"]
+[ext_resource type="Script" uid="uid://d4kajqwwl5u6p" path="res://Scripts/Objects/HealthManager.gd" id="5_kry3j"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jjgbg"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -26,6 +27,10 @@ uv1_triplanar = true
 material = SubResource("StandardMaterial3D_riqys")
 size = Vector2(40, 40)
 orientation = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jjvhh"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_21xkr"]
 
 [node name="Main" type="Node3D" unique_id=1982385170]
 
@@ -82,3 +87,18 @@ amount = 20
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0067472, 0.99168295, 6.4394484)
 item = ExtResource("4_kry3j")
 amount = 200
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=144258662]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.349243, 1.0168257, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=944773619]
+shape = SubResource("BoxShape3D_jjvhh")
+
+[node name="HealthManager" type="Node" parent="StaticBody3D" unique_id=1782178423]
+script = ExtResource("5_kry3j")
+health = 10
+remove_on_death = false
+metadata/_custom_type_script = "uid://d4kajqwwl5u6p"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=661281344]
+mesh = SubResource("BoxMesh_21xkr")

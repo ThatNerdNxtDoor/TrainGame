@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://5csdvw1wny5s"]
+
+[ext_resource type="Script" uid="uid://xd6lslwmfal5" path="res://Scripts/Objects/BasicGun.gd" id="1_afs4l"]
+[ext_resource type="PackedScene" uid="uid://bvtqrj5521ttt" path="res://Scenes/Objects/Bullets/TestBullet.tscn" id="2_vjxk5"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4v7s"]
+size = Vector3(0.1, 0.1, 0.5)
+
+[node name="BasicGun" type="Node3D" unique_id=1834881119]
+script = ExtResource("1_afs4l")
+bullet = ExtResource("2_vjxk5")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=961713364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.19035253)
+mesh = SubResource("BoxMesh_g4v7s")
+
+[node name="BulletSpawnPoint" type="Node3D" parent="." unique_id=975137957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.86325705)

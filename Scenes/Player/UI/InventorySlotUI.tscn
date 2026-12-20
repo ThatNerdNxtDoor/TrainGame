@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://b0lc5vxjgxbus"]
 
-[ext_resource type="Script" uid="uid://dier3hvbcpls1" path="res://Scripts/Inventory/UI/InventorySlotUI.gd" id="1_xa548"]
-[ext_resource type="FontFile" uid="uid://dfkadgypc7cij" path="res://Sorean Bold.otf" id="2_fe485"]
-[ext_resource type="Shader" uid="uid://l0x7smwx2daq" path="res://Scripts/Inventory/UI/Hover_Shader.gdshader" id="3_q0cgi"]
+[ext_resource type="Script" uid="uid://dier3hvbcpls1" path="res://Scripts/Inventory Management/UI/InventorySlotUI.gd" id="1_xa548"]
+[ext_resource type="FontFile" uid="uid://dj64083360fbi" path="res://Fonts/Sorean Bold.otf" id="2_fe485"]
+[ext_resource type="Shader" uid="uid://l0x7smwx2daq" path="res://Scripts/Inventory Management/UI/Hover_Shader.gdshader" id="3_q0cgi"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_v8kje"]
 shader = ExtResource("3_q0cgi")

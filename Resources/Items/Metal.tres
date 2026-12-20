@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://ce2shn10bxm6"]
 
-[ext_resource type="Texture2D" uid="uid://b7tdvnej6gio1" path="res://Textures/Metal.png" id="1_b7u6v"]
-[ext_resource type="Script" uid="uid://bq8xvodag7gb0" path="res://Scripts/Inventory/ItemData.gd" id="1_eoq8t"]
+[ext_resource type="Texture2D" uid="uid://x61of6s2eipt" path="res://Textures/ItemsInventorySlot/Metal.png" id="1_b7u6v"]
+[ext_resource type="Script" uid="uid://bq8xvodag7gb0" path="res://Scripts/Inventory Management/ItemData.gd" id="1_eoq8t"]
 
 [resource]
 script = ExtResource("1_eoq8t")

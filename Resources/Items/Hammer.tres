@@ -1,11 +1,13 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bj64ctyei62de"]
 
-[ext_resource type="Texture2D" uid="uid://b2k0bdg5yrunh" path="res://Textures/Hammer.jpg" id="1_3b8xi"]
-[ext_resource type="Script" uid="uid://bq8xvodag7gb0" path="res://Scripts/Inventory/ItemData.gd" id="1_a7rfy"]
+[ext_resource type="Script" uid="uid://bq8xvodag7gb0" path="res://Scripts/Inventory Management/ItemData.gd" id="1_a7rfy"]
+
+[sub_resource type="Resource" id="Resource_a7rfy"]
+metadata/__load_path__ = "res://Textures/Hammer.jpg"
 
 [resource]
 script = ExtResource("1_a7rfy")
 item_name = "Hammer"
 item_id = "hammer"
-icon = ExtResource("1_3b8xi")
+icon = SubResource("Resource_a7rfy")
 metadata/_custom_type_script = "uid://bq8xvodag7gb0"

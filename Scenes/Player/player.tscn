@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://cug0ih5ou71if"]
 
-[ext_resource type="Script" uid="uid://0yhrdfjph162" path="res://Scripts/player.gd" id="1_v0iea"]
-[ext_resource type="Script" uid="uid://dc6dbirx1vv12" path="res://Scripts/Inventory/Inventory.gd" id="2_cvnsp"]
-[ext_resource type="Script" uid="uid://dnj5lb8hkyhty" path="res://Scripts/Inventory/UI/InventoryUI.gd" id="3_6t5aa"]
+[ext_resource type="Script" uid="uid://0yhrdfjph162" path="res://Scripts/Player/player.gd" id="1_v0iea"]
+[ext_resource type="Script" uid="uid://dc6dbirx1vv12" path="res://Scripts/Inventory Management/Inventory.gd" id="2_cvnsp"]
+[ext_resource type="Script" uid="uid://dwkydbyj3ehq1" path="res://Scenes/Player/weapon_holder.gd" id="2_htcer"]
+[ext_resource type="PackedScene" uid="uid://5csdvw1wny5s" path="res://Scenes/Objects/Weapons/BasicGun.tscn" id="2_mtuoh"]
+[ext_resource type="Script" uid="uid://dnj5lb8hkyhty" path="res://Scripts/Inventory Management/UI/InventoryUI.gd" id="3_6t5aa"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_bhunq"]
 
@@ -21,6 +23,14 @@ shape = SubResource("CapsuleShape3D_f60y1")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 
 [node name="Camera3D" type="Camera3D" parent="Head" unique_id=159209565]
+
+[node name="GunHolder" type="Node3D" parent="Head/Camera3D" unique_id=158443247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24476802, -0.20933622, -0.010083079)
+rotation_edit_mode = 2
+script = ExtResource("2_htcer")
+creation_ancestor = 4
+
+[node name="BasicGun" parent="Head/Camera3D/GunHolder" unique_id=1834881119 instance=ExtResource("2_mtuoh")]
 
 [node name="Inventory" type="Node" parent="." unique_id=1965508576]
 script = ExtResource("2_cvnsp")
